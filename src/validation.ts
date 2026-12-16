@@ -1,13 +1,37 @@
+
 /**
- * LATIHAN: Perbaiki validasi input berdasarkan pengujian di tests/.
- * JANGAN mengubah file tes. Kesalahan di sini sengaja disiapkan.
+ * Validasi nama produk.
+ * Nama harus berupa string, tidak kosong,
+ * dan maksimal 60 karakter.
  */
 export function validateProductName(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  return value; // TODO: cek nilai kosong, spasi, dan panjang maksimal 60 karakter
+
+  const name = value.trim();
+
+  if (name.length === 0 || name.length > 60) {
+    return null;
+  }
+
+  return name;
 }
 
+/**
+ * Validasi harga produk.
+ * Harga harus berupa bilangan bulat positif
+ * dan tidak lebih dari 1 miliar.
+ */
 export function validatePrice(value: unknown): number | null {
   if (typeof value !== "number") return null;
-  return value; // TODO: hanya bilangan bulat positif dengan batas wajar
+
+  if (
+    !Number.isFinite(value) ||
+    !Number.isInteger(value) ||
+    value <= 0 ||
+    value > 1_000_000_000
+  ) {
+    return null;
+  }
+
+  return value;
 }
